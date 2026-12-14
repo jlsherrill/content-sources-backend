@@ -37,13 +37,13 @@ func RegisterLightwellVulnerabilityRoutes(group *echo.Group, daoReg *dao.DaoRegi
 
 	h := LightwellVulnerabilityHandler{DaoRegistry: *daoReg}
 	routeMiddleware := append([]echo.MiddlewareFunc{checkLightwellBeaconAccessible}, middleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/status/", h.beaconStatus, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/customers/", h.listCustomerIds, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/ltwlsupt-ticket-ids/", h.listLtwlsuptTicketIds, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/", h.listVulnerabilities, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/packages/", h.listBeaconPackages, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/packages/vulnerabilities/", h.listBeaconPackageVulnerabilities, rbac.RbacVerbRead, routeMiddleware...)
-	addRepoRoute(group, http.MethodGet, "/lightwell/beacon/global_statistics/", h.globalStatistics, rbac.RbacVerbRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/status/", h.beaconStatus, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/customers/", h.listCustomerIds, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/ltwlsupt-ticket-ids/", h.listLtwlsuptTicketIds, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/vulnerabilities/", h.listVulnerabilities, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/packages/", h.listBeaconPackages, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/packages/vulnerabilities/", h.listBeaconPackageVulnerabilities, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
+	addLightwellRepoRoute(group, http.MethodGet, "/lightwell/beacon/global_statistics/", h.globalStatistics, rbac.RbacVerbRead, rbac.LightwellSubmissionRead, routeMiddleware...)
 }
 
 // GetLightwellBeaconGlobalStatistics godoc

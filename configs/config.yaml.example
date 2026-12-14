@@ -256,6 +256,12 @@ mocks:
       user_read_write: ["write-user"]
       user_read: ["read-user"]
       user_no_permissions: ["no-perms-user"]
+      # lightwell_* relations granted per user (used when features.lightwell_rbac is enabled)
+      user_permissions:
+        lw-vr-user: ["lightwell_packages_rebuilds_read", "lightwell_packages_backports_read"]
+        lw-vrp-user: ["lightwell_packages_rebuilds_read", "lightwell_packages_backports_read", "lightwell_packages_novel_read"]
+        lw-ch-reader: ["lightwell_submission_read"]
+        lw-ch-editor: ["lightwell_submission_read", "lightwell_submission_upload"]
 
 jfrog_bridge:
   enabled: false
@@ -355,6 +361,12 @@ features:
     users: #["lightwellUser"]
     organizations: #["lightwellOrg"]
   lightwell_terms:
+    enabled: false
+    accounts: #["lightwellAccount"]
+    users: #["lightwellUser"]
+    organizations: #["lightwellOrg"]
+  # Accept lightwell:* permissions on Lightwell routes (Kessel only; RBAC v1 keeps the legacy permission)
+  lightwell_rbac:
     enabled: false
     accounts: #["lightwellAccount"]
     users: #["lightwellUser"]
